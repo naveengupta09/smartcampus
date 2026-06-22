@@ -1,0 +1,7 @@
+[2026-05-28 08:32:59] SUCCESS: Grievance G-13532 synced. HTTP 201. Response: {"status":"success","message":"Grievance submitted successfully.","grievance_id":3}
+[2026-05-28 08:35:03] SUCCESS: Grievance G-40879 synced. HTTP 201. Response: {"status":"success","message":"Grievance submitted successfully.","grievance_id":4}
+[2026-05-28 08:45:15] ERROR: Grievance G-90536 sync failed. HTTP 401. Error: . Response: {"status":"error","message":"Unauthorized. Invalid or missing authentication token."}
+[2026-05-28 08:45:38] SUCCESS: Grievance G-37385 synced. HTTP 201. Response: {"status":"success","message":"Grievance submitted successfully.","grievance_id":5}
+[2026-05-28 08:54:39] SUCCESS: Grievance G-98732 synced. HTTP 201. Response: {"status":"success","message":"Grievance submitted successfully.","grievance_id":7,"tracking_number":"GRV-2026-00007"}
+[2026-05-28 08:58:28] SUCCESS: Grievance GRV-2026-00001 synced. HTTP 201. Response: {"status":"success","message":"Grievance submitted successfully.","grievance_id":10,"tracking_number":"GRV-2026-00010"}
+[2026-05-28 13:53:37] SUCCESS: Grievance GRV-2026-00002 synced. HTTP 201. Response: {"status":"success","message":"Grievance submitted successfully.","grievance_id":1,"tracking_number":"GRV-2026-00001"}

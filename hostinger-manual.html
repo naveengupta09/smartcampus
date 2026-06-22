@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostinger Deployment Portal - SmartCampus & CRM</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0b10;
+            --bg-secondary: #12131a;
+            --bg-tertiary: #1b1c26;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #a78bfa;
+            --accent-glow: rgba(139, 92, 246, 0.15);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dark: #6b7280;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(139, 92, 246, 0.3);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-primary) var(--bg-primary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            border: 2px solid var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        aside {
+            width: var(--sidebar-width);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 30px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #6d28d9 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: var(--accent-secondary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .search-container {
+            padding: 20px 24px 10px;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px 12px 38px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 15px 16px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+        }
+
+        .nav-item.active .nav-link {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.03) 100%);
+            color: var(--accent-secondary);
+            border-color: rgba(139, 92, 246, 0.2);
+            font-weight: 600;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .progress-container {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            margin-bottom: 8px;
+        }
+
+        .progress-header span {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .progress-percent {
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            border-radius: 3px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Main Content Styling */
+        main {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 50px 60px;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        /* Background blur decorations */
+        .ambient-glow-1 {
+            position: absolute;
+            top: -100px;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            bottom: 100px;
+            left: 200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.04) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+        }
+
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        header h2 {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Content Sections */
+        .manual-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .manual-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Heading */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title i {
+            color: var(--accent-primary);
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-active);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-heading {
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Option Switcher */
+        .option-toggle {
+            display: inline-flex;
+            background: var(--bg-tertiary);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .opt-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .opt-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Lists */
+        .list-items {
+            list-style: none;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .list-item i.check-icon {
+            color: var(--success);
+            margin-top: 4px;
+            font-size: 16px;
+        }
+
+        .list-item i.bullet-icon {
+            color: var(--accent-primary);
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Checkbox items for user manual interaction */
+        .interactive-task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .interactive-task:hover {
+            border-color: var(--border-active);
+            transform: translateX(4px);
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox i {
+            color: white;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .interactive-task.completed .task-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .interactive-task.completed .task-checkbox i {
+            opacity: 1;
+        }
+
+        .interactive-task.completed span {
+            text-decoration: line-through;
+            color: var(--text-dark);
+        }
+
+        .task-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        /* Code Block Styling */
+        .code-container {
+            position: relative;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #121319;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .code-lang {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 12.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-body);
+            transition: all 0.2s ease;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .copy-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .code-container pre {
+            background: #0d0e14;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        .code-container code {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #d1d5db;
+        }
+
+        /* Syntax colors */
+        .code-keyword { color: #f472b6; }
+        .code-string { color: #34d399; }
+        .code-comment { color: #6b7280; font-style: italic; }
+        .code-var { color: #60a5fa; }
+
+        /* Notification / Warning callout */
+        .callout-box {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .callout-box.info {
+            background: rgba(139, 92, 246, 0.08);
+            border-left: 4px solid var(--accent-primary);
+            color: var(--accent-secondary);
+        }
+
+        .callout-box.warning {
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 4px solid var(--warning);
+            color: #fbd38d;
+        }
+
+        .callout-box i {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Footer buttons inside sections */
+        .section-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--text-muted);
+        }
+
+        /* Mobiles responsive hamburger button */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        @media (max-width: 992px) {
+            aside {
+                left: -320px;
+            }
+            aside.open {
+                left: 0;
+            }
+            main {
+                margin-left: 0;
+                padding: 40px 24px;
+            }
+            .mobile-menu-toggle {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Navigation Toggle -->
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <i class="fa-solid fa-server"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Deployment Portal</h1>
+                <span>SmartCampus & CRM</span>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="search-input" id="searchBox" placeholder="Search steps/files..." oninput="filterNavigation()">
+            </div>
+        </div>
+
+        <ul class="nav-list" id="navList">
+            <li class="nav-item active" data-target="overview" data-keywords="introduction architecture crm smartcampus subdomain folder option">
+                <a class="nav-link" onclick="switchSection('overview')">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>1. Overview & Strategy</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="databases" data-keywords="database mysql phpmyadmin credentials user hostinger user password">
+                <a class="nav-link" onclick="switchSection('databases')">
+                    <i class="fa-solid fa-database"></i>
+                    <span>2. Databases Setup</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="uploads" data-keywords="upload ftp filezilla filemanager public_html crm subfolder files folder zip">
+                <a class="nav-link" onclick="switchSection('uploads')">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>3. File Uploading Flow</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="database-import" data-keywords="import sql database_import.sql import_database.php browser schema">
+                <a class="nav-link" onclick="switchSection('database-import')">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>4. DB Schema Import</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="config-env" data-keywords=".env environment configuration crm_api_endpoint token bearer keys mapping">
+                <a class="nav-link" onclick="switchSection('config-env')">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>5. Linking API (.env)</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="smtp-setup" data-keywords="smtp email mail global settings password host port encryption secure">
+                <a class="nav-link" onclick="switchSection('smtp-setup')">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>6. SMTP Email Config</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="topbar-setup" data-keywords="topbar header toggles email phone phone_2 display setting secondary phone">
+                <a class="nav-link" onclick="switchSection('topbar-setup')">
+                    <i class="fa-solid fa-window-maximize"></i>
+                    <span>7. Topbar Display Toggles</span>
+                </a>
+            </li>
+            <li class="nav-item" data-target="verification" data-keywords="verification validation test live sync success crm_sync.log mock">
+                <a class="nav-link" onclick="switchSection('verification')">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>8. Live Sync Test</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="progress-container">
+            <div class="progress-header">
+                <span>Deployment Checklist</span>
+                <span class="progress-percent" id="checklistProgress">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+        <div class="ambient-glow-1"></div>
+        <div class="ambient-glow-2"></div>
+
+        <header>
+            <div class="badge-live">Hostinger Live Portal</div>
+            <h2>SmartCampus & College CRM Deployment Guide</h2>
+            <p>Follow this interactive portal to successfully host the SmartCampus portal and the College CRM on Hostinger. Sync grievances automatically using secure REST API endpoints.</p>
+        </header>
+
+        <!-- SECTION 1: OVERVIEW -->
+        <section class="manual-section active" id="overview">
+            <h3 class="section-title"><i class="fa-solid fa-circle-info"></i> Overview & Hosting Strategy</h3>
+            <p class="section-desc">Before starting the deployment, plan how the two applications (SmartCampus Website and College CRM) will sit together under your live Hostinger subscription.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">Select Your URL Layout</div>
+                <div class="option-toggle">
+                    <button class="opt-btn active" onclick="toggleStrategy('subdomain')">Subdomain (Recommended)</button>
+                    <button class="opt-btn" onclick="toggleStrategy('subfolder')">Subfolder</button>
+                </div>
+
+                <div id="strategy-subdomain" class="strategy-details">
+                    <div class="callout-box info">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Why Subdomains are Best:</strong> This isolates the rewrite policies (`.htaccess`) of SmartCampus from the CRM. It runs separately, preventing any routing bugs and looks professional.
+                        </div>
+                    </div>
+                    <ul class="list-items">
+                        <li class="list-item">
+                            <i class="fa-solid fa-circle-notch bullet-icon"></i>
+                            <span>Main Website: <strong>https://yourdomain.com</strong> (maps to root `public_html/`)</span>
+                        </li>
+                        <li class="list-item">
+                            <i class="fa-solid fa-circle-notch bullet-icon"></i>
+                            <span>College CRM: <strong>https://crm.yourdomain.com</strong> (maps to subfolder `public_html/crm/`)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="strategy-subfolder" class="strategy-details" style="display: none;">
+                    <div class="callout-box warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <strong>Subfolder Note:</strong> The CRM will run inside a subdirectory. Make sure your `.htaccess` rules don't intercept folders prefixed with `/collegecrm`.
+                        </div>
+                    </div>
+                    <ul class="list-items">
+                        <li class="list-item">
+                            <i class="fa-solid fa-circle-notch bullet-icon"></i>
+                            <span>Main Website: <strong>https://yourdomain.com</strong> (maps to root `public_html/`)</span>
+                        </li>
+                        <li class="list-item">
+                            <i class="fa-solid fa-circle-notch bullet-icon"></i>
+                            <span>College CRM: <strong>https://yourdomain.com/collegecrm</strong> (maps to `public_html/collegecrm/`)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: Preparation</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Hostinger hPanel login credentials verified</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">SmartCampus codebase zipped and ready to go</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">College CRM codebase zipped and ready to go</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <span></span>
+                <button class="btn-action btn-primary" onclick="switchSection('databases')">
+                    Step 2: Databases Setup <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DATABASES -->
+        <section class="manual-section" id="databases">
+            <h3 class="section-title"><i class="fa-solid fa-database"></i> Databases Configuration</h3>
+            <p class="section-desc">Create distinct databases for SmartCampus and the CRM in Hostinger hPanel to keep student grievances and internal logs secure.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">1. Create Databases in Hostinger</div>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-long bullet-icon"></i>
+                        <span>Go to <strong>Databases &rarr; MySQL Databases</strong> inside Hostinger hPanel.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-long bullet-icon"></i>
+                        <span>Create Database 1: <strong>SmartCampus</strong> (e.g. `u123456789_smartcampus`). Create database user and record password.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-long bullet-icon"></i>
+                        <span>Create Database 2: <strong>College CRM</strong> (e.g. `u123456789_collegecrm`). Create database user and record password.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: Databases Created</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">MySQL Database for SmartCampus created</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">MySQL Database for College CRM created</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Noted Host, DB Names, Users, and Passwords</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('overview')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn-action btn-primary" onclick="switchSection('uploads')">
+                    Step 3: Uploading Files <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: UPLOADS -->
+        <section class="manual-section" id="uploads">
+            <h3 class="section-title"><i class="fa-solid fa-cloud-arrow-up"></i> File Uploading Flow</h3>
+            <p class="section-desc">Upload files to their respective locations on Hostinger. Clean up files and directories to ensure deployment speed.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">Main Site (SmartCampus) Upload</div>
+                <p class="section-desc" style="margin-bottom:15px;">Upload the following folders and files directly to `public_html/` using FTP or File Manager:</p>
+                <ul class="list-items" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom: 20px;">
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>admin/</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>config/</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>css/</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>js/</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>assets/</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>includes/</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>All root .php files</span></li>
+                    <li class="list-item"><i class="check-icon fa-solid fa-check-double"></i> <span>.env & .htaccess</span></li>
+                </ul>
+                <div class="callout-box warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Do NOT Upload Laravel Assets:</strong> Ensure you skip uploading developer directories like `app/`, `bootstrap/`, `database/`, `resources/`, `routes/`, `storage/`, `tests/`, or `vendor/`.
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">College CRM Codebase Upload</div>
+                <div class="strategy-details active-subdomain">
+                    <p class="section-desc">Since you selected the **Subdomain** approach, upload CRM files to the newly mapped folder:</p>
+                    <ul class="list-items">
+                        <li class="list-item">
+                            <i class="fa-solid fa-folder-open bullet-icon"></i>
+                            <span>Go to Hostinger Subdomain folder: <strong>public_html/crm/</strong></span>
+                        </li>
+                        <li class="list-item">
+                            <i class="fa-solid fa-folder-open bullet-icon"></i>
+                            <span>Upload the College CRM files inside this folder.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="strategy-details active-subfolder" style="display:none;">
+                    <p class="section-desc">Since you selected the **Subfolder** approach, upload CRM files to a custom subdirectory:</p>
+                    <ul class="list-items">
+                        <li class="list-item">
+                            <i class="fa-solid fa-folder-open bullet-icon"></i>
+                            <span>Create folder: <strong>public_html/collegecrm/</strong></span>
+                        </li>
+                        <li class="list-item">
+                            <i class="fa-solid fa-folder-open bullet-icon"></i>
+                            <span>Upload all College CRM files inside `public_html/collegecrm/`.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: Files Uploaded</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">SmartCampus files uploaded to public_html/</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">CRM files uploaded to subfolder/subdomain directory</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('databases')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn-action btn-primary" onclick="switchSection('database-import')">
+                    Step 4: DB Import <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DB SCHEMA IMPORT -->
+        <section class="manual-section" id="database-import">
+            <h3 class="section-title"><i class="fa-solid fa-file-import"></i> Database Schema Import</h3>
+            <p class="section-desc">Run database setups to construct the tables needed for the live application.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">SmartCampus Automated Database Importer</div>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-browser bullet-icon"></i>
+                        <span>Open your live site's importer: <strong>https://yourdomain.com/import_database.php</strong></span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-key bullet-icon"></i>
+                        <span>Enter the Hostinger MySQL Host, DB Name, User, and Password you created in Step 2.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-play bullet-icon"></i>
+                        <span>Click <strong>"Start Database Import"</strong>. It will automatically load the local schema and seed tables.</span>
+                    </li>
+                </ul>
+                <div class="callout-box warning">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>Security Warning:</strong> For production security, delete or restrict access to `import_database.php` from your FTP immediately after the import succeeds.
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">College CRM Database Setup</div>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-gears bullet-icon"></i>
+                        <span>Open <strong>phpMyAdmin</strong> from the Hostinger hPanel under your CRM Database.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-file-invoice bullet-icon"></i>
+                        <span>Import the SQL dump structure of the CRM database to seed its respective `grievance` tables.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: Schema Imported</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">SmartCampus database import finished</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">College CRM database tables seeded</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">`import_database.php` deleted for live security</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('uploads')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn-action btn-primary" onclick="switchSection('config-env')">
+                    Step 5: Linking API (.env) <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 5: LINKING API -->
+        <section class="manual-section" id="config-env">
+            <h3 class="section-title"><i class="fa-solid fa-sliders"></i> Linking SmartCampus & CRM (.env)</h3>
+            <p class="section-desc">Connect the main site to your College CRM using the secure REST API endpoints inside the SmartCampus `.env` file.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">Method 1: Configure via Admin Dashboard (Recommended)</div>
+                <p class="section-desc">The easiest way to link the applications (and generate unique keys when selling to multiple colleges) is directly through the Web Interface:</p>
+                <ul class="list-items" style="margin-bottom: 20px;">
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-long bullet-icon"></i>
+                        <span>Login to the Admin Dashboard (<strong>https://yourdomain.com/admin/</strong>) and go to <strong>Global Settings &rarr; CRM Sync Config</strong>.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-long bullet-icon"></i>
+                        <span>Enter the live CRM Endpoint (e.g. `https://crm.yourdomain.com/api/v1/submit_grievance.php`).</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-long bullet-icon"></i>
+                        <span>Click the <strong>"Auto-Generate"</strong> button to instantly create a secure, cryptographically unique API token. Copy this token to use in the CRM configuration!</span>
+                    </li>
+                </ul>
+                <div class="callout-box info">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>
+                        <strong>Priority Note:</strong> Settings filled in the Admin Dashboard database take priority and override the values inside the `.env` file automatically.
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Method 2: Configure via Root `.env` File</div>
+                <p class="section-desc">Alternatively, you can configure database connection settings and fallback API credentials inside the root `.env` file:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">.env File</span>
+                        <button class="copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
+                    <pre><code><span class="code-comment"># DATABASE SETTINGS</span>
+<span class="code-var">DB_CONNECTION</span>=<span class="code-string">"mysql"</span>
+<span class="code-var">DB_HOST</span>=<span class="code-string">"localhost"</span>
+<span class="code-var">DB_PORT</span>=<span class="code-string">"3306"</span>
+<span class="code-var">DB_DATABASE</span>=<span class="code-string">"u123456789_smartcampus"</span>
+<span class="code-var">DB_USERNAME</span>=<span class="code-string">"u123456789_sc_user"</span>
+<span class="code-var">DB_PASSWORD</span>=<span class="code-string">"your_live_db_password"</span>
+<span class="code-var">DB_PREFIX</span>=<span class="code-string">""</span>
+
+<span class="code-comment"># FALLBACK COLLEGE CRM REST API SYNC CONFIG</span>
+<span class="code-var">CRM_API_ENDPOINT</span>=<span class="code-string">"https://crm.yourdomain.com/api/v1/submit_grievance.php"</span>
+<span class="code-var">CRM_API_TOKEN</span>=<span class="code-string">"your_fallback_token_here"</span></code></pre>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Configuring CRM Credentials</div>
+                <p class="section-desc">Ensure the College CRM `.env` or configurations also accept the incoming API Token. The header sent by SmartCampus is:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-lang">HTTP Header</span>
+                    </div>
+                    <pre><code>Authorization: Bearer [your_crm_api_token]</code></pre>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: API Linked</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">DB details filled in SmartCampus .env</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">CRM_API_ENDPOINT points to live URL in .env</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">CRM_API_TOKEN matching with token in CRM config</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('database-import')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn-action btn-primary" onclick="switchSection('smtp-setup')">
+                    Step 6: SMTP Email Config <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 6: SMTP EMAIL CONFIG -->
+        <section class="manual-section" id="smtp-setup">
+            <h3 class="section-title"><i class="fa-solid fa-envelope-open-text"></i> SMTP Email Configuration</h3>
+            <p class="section-desc">Configure SMTP values in the admin portal to allow automated email dispatching for newly submitted grievances.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">1. Open SMTP Settings in Admin</div>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-to-bracket bullet-icon"></i>
+                        <span>Navigate to the admin portal: <strong>https://yourdomain.com/admin/</strong></span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-gears bullet-icon"></i>
+                        <span>Go to <strong>Global Settings &rarr; SMTP Settings</strong>.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">2. Fill Hostinger Mail SMTP Parameters</div>
+                <p class="section-desc">Create a corporate mailbox in Hostinger (e.g. `grievance@yourdomain.com`) and fill values as follows:</p>
+                <ul class="list-items" style="margin-bottom: 20px;">
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>SMTP Host</strong>: `smtp.hostinger.com`</span></li>
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>SMTP Port</strong>: `465`</span></li>
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>SMTP Encryption</strong>: `ssl`</span></li>
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>SMTP Username</strong>: `grievance@yourdomain.com`</span></li>
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>SMTP Password</strong>: your-email-password</span></li>
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>From Email Address</strong>: `grievance@yourdomain.com`</span></li>
+                    <li class="list-item"><i class="fa-solid fa-circle-dot bullet-icon"></i> <span><strong>From Name</strong>: `SmartCampus Grievance Cell`</span></li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: SMTP Operational</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Hostinger email mailbox created</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">SMTP Settings saved in Admin dashboard</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('config-env')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn-action btn-primary" onclick="switchSection('topbar-setup')">
+                    Step 7: Topbar Config Toggles <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 7: TOPBAR SETUP -->
+        <section class="manual-section" id="topbar-setup">
+            <h3 class="section-title"><i class="fa-solid fa-window-maximize"></i> Topbar Display Configuration</h3>
+            <p class="section-desc">Manage whether the second field in the header top bar displays the official email address, the secondary mobile number, or nothing.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">1. Configure Secondary Phone (Phone 2)</div>
+                <p class="section-desc">Before enabling the secondary phone number, ensure it is set under your institution's contacts:</p>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-arrow-right-to-bracket bullet-icon"></i>
+                        <span>Navigate to the admin portal: <strong>https://yourdomain.com/admin/</strong></span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-gears bullet-icon"></i>
+                        <span>Go to <strong>Global Settings &rarr; Contacts & Socials</strong>.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-phone bullet-icon"></i>
+                        <span>Fill the <strong>Secondary Phone Number (Phone 2)</strong> field (e.g. `+91-888-888-8888`) and save.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">2. Toggle Topbar Display Field</div>
+                <p class="section-desc">Choose which information is visible on the frontend header topbar:</p>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-gears bullet-icon"></i>
+                        <span>Go to <strong>Global Settings &rarr; Frontend Toggles & Admission Settings</strong> tab.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-sliders bullet-icon"></i>
+                        <span>Locate the <strong>Topbar Second Field Display</strong> select dropdown.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-circle-check bullet-icon"></i>
+                        <span>Select either <strong>Show Email</strong> (default), <strong>Show Secondary Phone</strong>, or <strong>Hidden (Show Nothing)</strong>.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-floppy-disk bullet-icon"></i>
+                        <span>Click <strong>Save Settings</strong>. The header topbar will automatically update to reflect your selection.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: Topbar Configured</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Secondary phone saved in Contacts</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Topbar Second Field Display setting toggled and saved</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Verified frontend header reflects selection</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('smtp-setup')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn-action btn-primary" onclick="switchSection('verification')">
+                    Step 8: Verification & Testing <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+        </section>
+
+        <!-- SECTION 7: VERIFICATION -->
+        <section class="manual-section" id="verification">
+            <h3 class="section-title"><i class="fa-solid fa-clipboard-check"></i> Verification & Live Testing</h3>
+            <p class="section-desc">Run testing cycles on the live portal to ensure data synchronizes automatically to the College CRM REST endpoint.</p>
+
+            <div class="glass-card">
+                <div class="card-heading">Test Submission Lifecycle</div>
+                <ul class="list-items">
+                    <li class="list-item">
+                        <i class="fa-solid fa-circle-play bullet-icon"></i>
+                        <span>Go to the live grievance form: <strong>https://yourdomain.com/grievance</strong></span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-keyboard bullet-icon"></i>
+                        <span>Submit a test grievance with complete details.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-envelope bullet-icon"></i>
+                        <span>Verify that you receive an automated confirmation email.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-terminal bullet-icon"></i>
+                        <span>Using File Manager, open the file <strong>public_html/uploads/crm_sync.log</strong> and verify that it contains a `SUCCESS: Grievance G-XXXXX synced.` log line.</span>
+                    </li>
+                    <li class="list-item">
+                        <i class="fa-solid fa-circle-check bullet-icon"></i>
+                        <span>Login to the <strong>College CRM Live Admin panel</strong> and verify that this grievance has loaded into the CRM Dashboard.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-heading">Checklist: Live & Verified</div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Test grievance submitted successfully</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Email notification received</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Checked crm_sync.log for HTTP 201 code</span>
+                </div>
+                <div class="interactive-task" onclick="toggleTask(this)">
+                    <div class="task-checkbox"><i class="fa-solid fa-check"></i></div>
+                    <span class="task-label">Grievance verified in CRM dashboard database</span>
+                </div>
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-action btn-secondary" onclick="switchSection('topbar-setup')">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <div class="callout-box info" style="margin: 0; padding: 10px 20px; display: inline-flex; align-items: center; border: 1px solid rgba(16,185,129,0.3);">
+                    <i class="fa-solid fa-party-horn" style="color: var(--success);"></i>
+                    <span style="color: var(--success); font-weight: 700;">Deployments Active!</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Set total interactive tasks count and calculate progress
+        const tasks = document.querySelectorAll('.interactive-task');
+        
+        function updateProgress() {
+            const completed = document.querySelectorAll('.interactive-task.completed').length;
+            const total = tasks.length;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            document.getElementById('checklistProgress').innerText = percent + '%';
+            document.getElementById('progressBarFill').style.width = percent + '%';
+        }
+
+        function toggleTask(element) {
+            element.classList.toggle('completed');
+            updateProgress();
+            
+            // Save state in localStorage
+            const taskLabel = element.querySelector('.task-label').innerText;
+            localStorage.setItem(taskLabel, element.classList.contains('completed'));
+        }
+
+        // Load checklists state from localStorage on load
+        function loadChecklistState() {
+            tasks.forEach(task => {
+                const label = task.querySelector('.task-label').innerText;
+                const isCompleted = localStorage.getItem(label) === 'true';
+                if(isCompleted) {
+                    task.classList.add('completed');
+                }
+            });
+            updateProgress();
+        }
+
+        // Active layout options (Subdomain vs Subfolder) toggle
+        function toggleStrategy(strategy) {
+            const buttons = document.querySelectorAll('.option-toggle .opt-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(strategy === 'subdomain') {
+                buttons[0].classList.add('active');
+                document.getElementById('strategy-subdomain').style.display = 'block';
+                document.getElementById('strategy-subfolder').style.display = 'none';
+                
+                // Show matching instruction in uploads page
+                document.querySelectorAll('.active-subdomain').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('.active-subfolder').forEach(el => el.style.display = 'none');
+            } else {
+                buttons[1].classList.add('active');
+                document.getElementById('strategy-subdomain').style.display = 'none';
+                document.getElementById('strategy-subfolder').style.display = 'block';
+                
+                // Show matching instruction in uploads page
+                document.querySelectorAll('.active-subdomain').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.active-subfolder').forEach(el => el.style.display = 'block');
+            }
+        }
+
+        // Section switcher (tabs)
+        function switchSection(targetId) {
+            const sections = document.querySelectorAll('.manual-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            
+            const targetSection = document.getElementById(targetId);
+            if(targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active menu link in sidebar
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if(item.getAttribute('data-target') === targetId) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Close mobile menu on switch
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        // Search navigation sidebar
+        function filterNavigation() {
+            const query = document.getElementById('searchBox').value.toLowerCase().trim();
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const keywords = item.getAttribute('data-keywords') || '';
+                const titleText = item.querySelector('span').innerText.toLowerCase();
+                
+                if (titleText.includes(query) || keywords.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Copy to clipboard helper
+        function copyCode(btn) {
+            const codeBlock = btn.closest('.code-container').querySelector('code');
+            const range = document.createRange();
+            range.selectNode(codeBlock);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            
+            try {
+                document.execCommand('copy');
+                btn.innerHTML = '<i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+                }, 2000);
+            } catch (err) {
+                console.log('Unable to copy code block.');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+            const icon = document.querySelector('.mobile-menu-toggle i');
+            if(document.getElementById('sidebar').classList.contains('open')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        // Run on load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadChecklistState();
+        });
+    </script>
+</body>
+</html>

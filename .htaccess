@@ -1,0 +1,42 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent loop if already rewriting
+    RewriteCond %{ENV:REDIRECT_STATUS} 200
+    RewriteRule ^ - [L]
+
+    # SEO endpoints
+    RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+    RewriteRule ^robots\.txt$ robots.php [L,QSA]
+
+    # 1. Redirect external requests with .php extension to pretty URLs (R=301)
+    # Example: /about.php -> /about, /admin/dashboard.php -> /admin/dashboard
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/([^.]+)\.php [NC]
+    RewriteRule ^ %{REQUEST_SCHEME}://%{HTTP_HOST}/%1 [R=301,L]
+
+    # 2. Serve actual files and folders directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 3. Rewrite dynamic courses directly to program.php
+    RewriteRule ^(bca|bba|mca|mba)/?$ program.php?code=$1 [L,QSA,NC]
+
+    # 4. Rewrite pretty URLs back to .php files internally if they exist
+    # Example: /about -> /about.php, /admin/dashboard -> /admin/dashboard.php
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.*)$ $1.php [L]
+</IfModule>
+
+# Disable Directory Index Listings
+Options -Indexes
+
+# Disable Server Signatures
+ServerSignature Off
+
+# Deny Direct Access to Sensitive Config Files
+<FilesMatch "^\.env|\.gitignore|\.gitattributes">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
