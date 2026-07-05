@@ -488,6 +488,201 @@ CREATE TABLE `grievances` (
 --
 
 LOCK TABLES `grievances` WRITE;
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `enquiries`
+--
+
+LOCK TABLES `enquiries` WRITE;
+/*!40000 ALTER TABLE `enquiries` DISABLE KEYS */;
+/*!40000 ALTER TABLE `enquiries` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `facilities`
+--
+
+DROP TABLE IF EXISTS `facilities`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `facilities` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `type` varchar(255) NOT NULL DEFAULT 'main',
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `icon` varchar(255) DEFAULT NULL,
+  `badge` varchar(255) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `order` int(11) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `facilities`
+--
+
+LOCK TABLES `facilities` WRITE;
+/*!40000 ALTER TABLE `facilities` DISABLE KEYS */;
+INSERT INTO `facilities` VALUES (1,'main','Advanced Computer Lab','The College has well-designed, state-of-the-art Computer Labs that cater to the computing and communication needs of students. The entire campus is a Wi-Fi-enabled zone, allowing students to access internet resources anywhere, anytime.\n\nThe labs are equipped with 50 high-end computer systems that are fully networked. Uninterrupted power supply (UPS) and soundless generators further enhance the efficiency and reliability of the Computer Labs, ensuring smooth practical classes and exams.',NULL,'<i class=\"fa-solid fa-laptop-code\"></i> Technology','assets/images/computer_lab_ai.png',1,1,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(2,'main','Rich Learning Library','The College Library plays a vital role in supporting the academic and professional development of BCA students. It serves as a central hub for learning, research, and intellectual growth, encouraging strong reading habits and continuous skill development.\n\nThe Library is well-stocked with a wide collection of textbooks, reference books, journals, and magazines related to computer science, information technology, and allied subjects. Designed to support both students and faculty, the Library provides an ideal environment for quiet study and academic exploration.',NULL,'<i class=\"fa-solid fa-book-open\"></i> Knowledge','assets/images/library_no_lfc.png',1,2,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(3,'main','Smart Classrooms','Our lecture halls are architecturally designed with optimal acoustics and ergonomic seating to facilitate focused learning. They are equipped with smart interactive display systems, projectors, and modern instructional audio-visual aids.\n\nThe digital learning environments foster interactive discussions, student presentations, and a highly engaging pedagogy. High-speed Wi-Fi coverage ensures that digital learning materials are accessible in real-time during lectures.',NULL,'<i class=\"fa-solid fa-chalkboard-user\"></i> Classrooms','assets/images/smart_classroom_ai.png',1,3,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(4,'main','Seminar Hall & Auditorium','The college features a spacious, air-conditioned Seminar Hall and Auditorium. It serves as the primary venue for hosting academic workshops, coding hackathons, guest lectures from IT industry veterans, and campus placement drives.\n\nWith modern surround-sound systems, professional lighting, and high-definition projections, it provides an outstanding platform for students to present their projects, participate in technical debates, and display their talents during cultural programs.',NULL,'<i class=\"fa-solid fa-users\"></i> Auditorium','assets/images/seminar_hall_ai.png',1,4,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(5,'amenity','24/7 Wi-Fi Campus','High-speed internet network covering classrooms, labs, and the library for uninterrupted study resources.','<i class=\"fa-solid fa-wifi\"></i>',NULL,NULL,1,1,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(6,'amenity','CCTV Surveillance','Fully secure campus monitored 24/7 by continuous high-definition security camera systems.','<i class=\"fa-solid fa-video\"></i>',NULL,NULL,1,2,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(7,'amenity','BSCC Help Desk','Dedicated cell assisting students with paperwork and registration for the Bihar Student Credit Card scheme.','<i class=\"fa-solid fa-id-card\"></i>',NULL,NULL,1,3,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(8,'amenity','Student Cafeteria','Hygienic hangout zone serving fresh, healthy meals, snacks, and beverages at affordable prices.','<i class=\"fa-solid fa-utensils\"></i>',NULL,NULL,1,4,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(9,'amenity','RO Drinking Water','Safe, clean, and chilled drinking water stations equipped with multiple RO-UV purification systems.','<i class=\"fa-solid fa-faucet-drip\"></i>',NULL,NULL,1,5,'2026-05-24 01:48:48','2026-05-24 01:48:48'),(10,'amenity','24/7 Power Backup','Heavy-duty, silent generators that ensure uninterrupted operations for computers, servers, and fans.','<i class=\"fa-solid fa-plug-circle-bolt\"></i>',NULL,NULL,1,6,'2026-05-24 01:48:48','2026-05-24 01:48:48');
+/*!40000 ALTER TABLE `facilities` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `faculties`
+--
+
+DROP TABLE IF EXISTS `faculties`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `faculties` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `designation` varchar(255) NOT NULL,
+  `department` varchar(255) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `qualification` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `order` int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `faculties`
+--
+
+LOCK TABLES `faculties` WRITE;
+/*!40000 ALTER TABLE `faculties` DISABLE KEYS */;
+INSERT INTO `faculties` VALUES (1,'KESHAV KUMAR','Principal/HOD','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',1),(2,'AMRIT RANJAN','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',2),(3,'DHEERAJ KUMAR CHOUDHARY','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',3),(4,'DEEPTI MISHRA','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',4),(5,'RAUSHAN KUMAR','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',5),(6,'SALONI KUMARI','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',6),(7,'AGRIMA KUMARI','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',7),(8,'SARVAN KUMAR PODDAR','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',8),(9,'PRINCE KUMAR','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',9),(10,'VICKY KUMAR','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',10),(11,'AMITESH VATS','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',11),(12,'SHILPI RAI','Assistant Professor','BCA',NULL,NULL,'2026-05-24 01:35:41','2026-05-24 01:35:41',12);
+/*!40000 ALTER TABLE `faculties` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `faqs`
+--
+
+DROP TABLE IF EXISTS `faqs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `faqs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `category` varchar(255) NOT NULL DEFAULT 'about',
+  `question` text NOT NULL,
+  `answer` text NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `order` int(11) NOT NULL DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `faqs`
+--
+
+LOCK TABLES `faqs` WRITE;
+/*!40000 ALTER TABLE `faqs` DISABLE KEYS */;
+INSERT INTO `faqs` VALUES (1,'about','Which is the best college for professional courses?','Letscraft Future College is widely recognized as the premier institute for IT and Management courses, offering a modern curriculum, state-of-the-art facilities, and exceptional placement support.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(2,'about','Is there any No.1 College here?','Yes, Letscraft Future College ranks as the No.1 professional college for IT and Management courses due to its affiliation and industry-focused training.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(3,'about','Why should I study Professional Courses from Letscraft Future College?','Studying courses like BCA, BBA, MCA, or MBA at Letscraft Future College ensures you get hands-on practical learning, exposure to the latest industry trends, dedicated mentorship, and guaranteed placement assistance.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(4,'career','Is there a bright future after doing professional courses?','Absolutely. Our alumni are successfully working in top IT and corporate companies globally. The practical foundation built here ensures a highly lucrative and secure future.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(5,'career','Are professional courses like BCA or BBA a good career option?','Yes, these are highly promising career options. They open doors to roles in Software Development, Business Management, Data Analytics, and Corporate Leadership in a rapidly growing economy.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(6,'course','Are these courses good after 12th?','Yes, they are highly recommended for students, providing direct pathways into the corporate and IT sectors right after 12th, saving time compared to traditional degrees.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(7,'course','What subjects are covered in these courses?','Our courses cover a wide range of subjects from programming and database management (BCA/MCA) to finance, marketing, HR, and business analytics (BBA/MBA).',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(8,'course','Can I apply without maths?','Yes, students from Arts, Commerce, or Biology backgrounds without Mathematics in 12th are also eligible to pursue BCA and BBA at Letscraft Future College.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(9,'placement','Does the college provide campus placement in MNCs?','Yes, Letscraft Future College has a dedicated placement cell that actively organizes campus drives, ensuring our graduates are placed in top Multinational Corporations (MNCs) and leading firms.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(10,'placement','What job will I get after completing my course?','You can secure jobs as a Software Engineer, Business Analyst, HR Manager, Web Developer, Financial Consultant, or Corporate Executive.',1,0,'2026-05-24 11:03:20','2026-05-24 11:03:20'),(11,'admission','What is the admission process for professional courses?','The admission process is simple: 1. Fill out the online application form on our website or visit the campus. 2. Submit required documents (10th/12th marksheets, ID proof). 3. Undergo a brief interview/counseling session. 4. Complete the fee deposit to secure your seat.',1,0,'2026-05-27 08:00:00','2026-05-27 08:00:00'),(12,'admission','What is the eligibility criteria for BCA and BBA courses?','For admission to BCA or BBA, candidates must have passed the 10+2 (12th Grade) examination in Arts, Science, or Commerce from a recognized board. Mathematics in 12th is not mandatory for BCA.',1,0,'2026-05-27 08:00:00','2026-05-27 08:00:00'),(13,'admission','What documents are required at the time of admission?','You will need: 1. 10th and 12th Marksheets and Passing Certificates. 2. School/College Leaving Certificate (SLC/CLC). 3. Migration Certificate. 4. Character Certificate. 5. Aadhar Card copy. 6. Passport-sized photographs.',1,0,'2026-05-27 08:00:00','2026-05-27 08:00:00');
+/*!40000 ALTER TABLE `faqs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `footer_links`
+--
+
+DROP TABLE IF EXISTS `footer_links`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `footer_links` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `url` varchar(255) NOT NULL DEFAULT '#',
+  `order` int(11) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `footer_links`
+--
+
+LOCK TABLES `footer_links` WRITE;
+/*!40000 ALTER TABLE `footer_links` DISABLE KEYS */;
+INSERT INTO `footer_links` VALUES (1,'Anti Discrimination Cell','board#discrimination',1,1,'2026-05-23 12:19:43','2026-05-23 12:19:43'),(2,'Anti-Ragging Committee','board#ragging',2,1,'2026-05-23 12:19:43','2026-05-23 12:19:43'),(3,'Gender Sensitization Cell','board#gender',3,1,'2026-05-23 12:19:43','2026-05-23 12:19:43'),(4,'Student Grievance Form','grievance',4,1,'2026-05-23 12:19:43','2026-05-23 12:19:43');
+/*!40000 ALTER TABLE `footer_links` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `galleries`
+--
+
+DROP TABLE IF EXISTS `galleries`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `galleries` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `image_path` varchar(255) NOT NULL,
+  `category` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `galleries`
+--
+
+LOCK TABLES `galleries` WRITE;
+/*!40000 ALTER TABLE `galleries` DISABLE KEYS */;
+INSERT INTO `galleries` VALUES (1,'Main College Building','assets/images/lfccollegebuilding.png','Campus','2026-05-24 02:12:37','2026-05-24 02:12:37'),(2,'College Courtyard','assets/images/ind_campus_2.png','Campus','2026-05-24 02:12:37','2026-05-24 02:12:37'),(3,'Main Entrance Gate','assets/images/ind_campus_3.png','Campus','2026-05-24 02:12:37','2026-05-24 02:12:37'),(4,'Campus Pathway','assets/images/ind_campus_4.png','Campus','2026-05-24 02:12:37','2026-05-24 02:12:37'),(5,'Main Library','assets/images/library_no_lfc.png','Library','2026-05-24 02:12:37','2026-05-24 02:12:37'),(6,'Library Reading Hall','assets/images/ind_library_2.png','Library','2026-05-24 02:12:37','2026-05-24 02:12:37'),(7,'Students Studying','assets/images/ind_library_3.png','Library','2026-05-24 02:12:37','2026-05-24 02:12:37'),(8,'Digital Bookshelves','assets/images/ind_library_4.png','Library','2026-05-24 02:12:37','2026-05-24 02:12:37'),(9,'Computer Programming Lab','assets/images/computer_lab_ai.png','Labs','2026-05-24 02:12:37','2026-05-24 02:12:37'),(10,'Smart Classroom Tech','assets/images/smart_classroom_ai.png','Labs','2026-05-24 02:12:37','2026-05-24 02:12:37'),(11,'Advanced IT Lab','assets/images/ai_gallery_lab.png','Labs','2026-05-24 02:12:37','2026-05-24 02:12:37'),(12,'Electronics Lab','assets/images/lab_no_lfc.png','Labs','2026-05-24 02:12:37','2026-05-24 02:12:37'),(13,'Auditorium and Seminar Hall','assets/images/seminar_hall_ai.png','Reception','2026-05-24 02:12:37','2026-05-24 02:12:37'),(14,'College Reception Area','assets/images/ai_gallery_reception.png','Reception','2026-05-24 02:12:37','2026-05-24 02:12:37'),(15,'Reading Event Hall','assets/images/ai_gallery_library.png','Reception','2026-05-24 02:12:37','2026-05-24 02:12:37'),(16,'Quiet Study Event','assets/images/premium_library_ai.png','Reception','2026-05-24 02:12:37','2026-05-24 02:12:37');
+/*!40000 ALTER TABLE `galleries` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `grievances`
+--
+
+DROP TABLE IF EXISTS `grievances`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `grievances` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `ref_code` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `role` varchar(255) NOT NULL,
+  `student_id` varchar(255) DEFAULT NULL,
+  `email` varchar(255) NOT NULL,
+  `phone` varchar(255) NOT NULL,
+  `category` varchar(255) NOT NULL,
+  `message` text NOT NULL,
+  `is_resolved` tinyint(1) NOT NULL DEFAULT 0,
+  `admin_remark` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `grievances_ref_code_unique` (`ref_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `grievances`
+--
+
+LOCK TABLES `grievances` WRITE;
 /*!40000 ALTER TABLE `grievances` DISABLE KEYS */;
 INSERT INTO `grievances` VALUES (1,'G-76784','Keshav Kumar','Student','PSFBCA2528001','letscraftfuture@gmail.com','9333001800','Academic','when course will satart',1,'End of this month','2026-05-23 11:46:45','2026-05-24 02:37:32');
 /*!40000 ALTER TABLE `grievances` ENABLE KEYS */;
@@ -525,6 +720,25 @@ INSERT INTO `news_events` (`id`, `title`, `description`, `category`, `link`, `fi
 UNLOCK TABLES;
 
 --
+-- Table structure for table `notices`
+--
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `notices` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `category` varchar(120) NOT NULL DEFAULT 'General',
+  `link` varchar(255) DEFAULT NULL,
+  `file_path` varchar(255) DEFAULT NULL,
+  `date` date NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `notice_categories`
 --
 
@@ -559,27 +773,6 @@ UNLOCK TABLES;
 --
 -- Table structure for table `notices`
 --
-
-DROP TABLE IF EXISTS `notices`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `notices` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) NOT NULL,
-  `description` text DEFAULT NULL,
-  `link` varchar(255) DEFAULT NULL,
-  `file_path` varchar(255) DEFAULT NULL,
-  `date` date NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `notices`
---
-
 LOCK TABLES `notices` WRITE;
 /*!40000 ALTER TABLE `notices` DISABLE KEYS */;
 INSERT INTO `notices` (`id`, `title`, `description`, `category`, `link`, `file_path`, `date`, `created_at`, `updated_at`) VALUES (1,'Admissions open for BCA program (Session 2026-29). Apply today!','Admissions are now officially open for BCA, MCA, and MBA programs. Early bird registrations are available until the end of this month.','Academic',NULL,NULL,'2026-05-10','2026-05-23 11:30:11','2026-05-23 11:30:11'),(2,'Mega Campus Placement Drive','Top IT multinational companies will be visiting the campus next month. All final-year students are required to register with the placement cell by 20th May.','General','https://college.letscraftfuture.com/',NULL,'2026-05-05','2026-05-23 11:30:11','2026-05-23 19:52:47'),(3,'Guest Lecture on AI & Machine Learning','Join us in the Main Auditorium for an exclusive guest lecture by industry experts on the future of AI and Data Science. Open to all IT students.','Academic',NULL,NULL,'2026-04-28','2026-05-23 11:30:11','2026-05-23 11:30:11'),(4,'Mid-Semester Examination Schedule Released','The examination schedule for all undergraduate and postgraduate courses has been published. Please check the academic portal to download your admit cards.','Exam',NULL,NULL,'2026-04-15','2026-05-23 11:30:11','2026-05-23 11:30:11'),(5,'🌐 College, School & Coaching Website Development | 💻 ERP / CRM Solutions | 📱 Responsive Design | 📞 9709059007 | 📧 letscraftfuture@gmail.com | 🌍 www.letscraftfuture.com',NULL,'General',NULL,NULL,'2026-04-02','2026-05-23 11:30:11','2026-05-23 11:32:18');

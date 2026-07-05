@@ -1,6 +1,11 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Serve the static homepage at the site root when present.
+    RewriteCond %{REQUEST_URI} ^/$
+    RewriteCond %{DOCUMENT_ROOT}/index.html -f
+    RewriteRule ^$ index.html [L]
+
     # Prevent loop if already rewriting
     RewriteCond %{ENV:REDIRECT_STATUS} 200
     RewriteRule ^ - [L]
@@ -8,6 +13,15 @@
     # SEO endpoints
     RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
     RewriteRule ^robots\.txt$ robots.php [L,QSA]
+
+    # Serve the static About Us page when present.
+    RewriteRule ^about/?$ about.html [L,QSA]
+
+    # Serve the static Board page when present.
+    RewriteRule ^board/?$ board.html [L,QSA]
+
+    # Serve the static Academic page when present.
+    RewriteRule ^academic/?$ academic.html [L,QSA]
 
     # 1. Redirect external requests with .php extension to pretty URLs (R=301)
     # Example: /about.php -> /about, /admin/dashboard.php -> /admin/dashboard

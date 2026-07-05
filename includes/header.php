@@ -75,10 +75,10 @@ $seoMeta = seoPageMeta();
             <span><a href="tel:<?php echo htmlspecialchars($settings['phone'] ?? '+919709059007'); ?>"><i class="fa-solid fa-phone"></i> <?php echo htmlspecialchars($settings['phone'] ?? '+91-970-905-9007'); ?></a></span>
             <?php endif; ?>
             <?php 
-                $topbarSecondField = $settings['topbar_second_field'] ?? 'email'; 
+                $topbarSecondField = $settings['topbar_second_field'] ?? 'secondary_phone'; 
                 // Fallback to legacy toggle if topbar_second_field is not explicitly set
                 if (!isset($settings['topbar_second_field'])) {
-                    $topbarSecondField = ($settings['topbar_email_visible'] ?? '1') == '1' ? 'email' : 'hidden';
+                    $topbarSecondField = !empty($settings['phone_2']) ? 'secondary_phone' : ((($settings['topbar_email_visible'] ?? '1') == '1') ? 'email' : 'hidden');
                 }
             ?>
             <?php if ($topbarSecondField === 'email' && $topbarEmail !== ''): ?>

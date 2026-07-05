@@ -1034,7 +1034,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="bca-courses-header">
             <span class="bca-courses-badge"><i class="fa-solid fa-graduation-cap"></i> <?php echo $code; ?></span>
             <h2 class="bca-courses-title"><?php echo htmlspecialchars(courseFullName($code, $program['name'])); ?></h2>
-            <p class="bca-courses-subtitle"><i class="fa-solid fa-university" style="margin-right:6px; color:#f59e0b;"></i><?php echo htmlspecialchars(pageContent($lc_code, 'cards_header', 'subtitle', 'Affiliated to ' . ($global_settings['university_name'] ?? 'Letscraft Future University') . ' - Approved by AICTE')); ?></p>
+            <p class="bca-courses-subtitle"><i class="fa-solid fa-building-columns" style="margin-right:6px; color:#f59e0b;"></i><?php echo htmlspecialchars(pageContent($lc_code, 'cards_header', 'subtitle', 'Affiliated to ' . ($global_settings['university_name'] ?? 'Letscraft Future University') . ' - Approved by AICTE')); ?></p>
         </div>
 
         <!-- Cards Grid -->

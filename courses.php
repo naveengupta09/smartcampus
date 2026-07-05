@@ -68,7 +68,7 @@ require_once __DIR__ . '/includes/header.php';
                         UG Program (BCA)
                     </div>
                     <div class="cbca-box">
-                        <div class="cbca-icon"><i class="fas fa-university"></i></div>
+                        <div class="cbca-icon"><i class="fa-solid fa-building-columns"></i></div>
                         Affiliated to <?php echo htmlspecialchars($settings['college_short_name'] ?? 'LFU'); ?>
                     </div>
                     <div class="cbca-box">
@@ -156,7 +156,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                     <h3 class="course-title-text"><?php echo htmlspecialchars($course['name']); ?></h3>
                     <div class="course-affiliation-text">
-                        <i class="fas fa-university"></i> Affiliated to <?php echo htmlspecialchars($settings['university_short_name'] ?? 'LFU'); ?> | <?php echo htmlspecialchars($course['duration']); ?>
+                        <i class="fa-solid fa-building-columns"></i> Affiliated to <?php echo htmlspecialchars($settings['university_short_name'] ?? 'LFU'); ?> | <?php echo htmlspecialchars($course['duration']); ?>
                     </div>
                     <p class="course-desc-text">
                         <?php echo htmlspecialchars($course['description']); ?>

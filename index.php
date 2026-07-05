@@ -224,7 +224,7 @@ require_once __DIR__ . '/includes/header.php';
 <section class="bca-courses-section">
     <?php
     // Determine homepage course display mode
-    $homepageCoursesMode = $settings['homepage_courses_mode'] ?? 'all'; // all, BCA, BBA, MCA, MBA etc.
+    $homepageCoursesMode = $settings['homepage_courses_mode'] ?? 'BCA'; // all, BCA, BBA, MCA, MBA etc.
     $homepage_cards = [];
     $homepage_section_title = pageContent('home', 'courses_header', 'title', 'Premium IT & Management Programs');
     $homepage_section_subtitle = pageContent('home', 'courses_header', 'subtitle', 'Affiliated to ' . ($settings['university_name'] ?? 'Letscraft Future University') . ' • Approved by AICTE');
